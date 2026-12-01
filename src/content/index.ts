@@ -95,6 +95,7 @@ browser.runtime.onMessage.addListener((message: Message) => {
   }
   if (!minersOn || !config.eyeEnabled) miners.destroy();
   stamp.setEnabled(config.fingerprintStamp);
+  stamp.setOrganizations(message.result.topOrganizations);
 
   // The crew wears the shirts of whoever tracks this page. With a mock
   // intensity on an untracked page, a forced skin stands in as the employer.
