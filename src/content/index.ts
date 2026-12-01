@@ -19,9 +19,11 @@ import {
 import { EyeOverlay } from "./eye/overlay";
 import { FieldWatcher } from "./field-watcher";
 import { MinerCrew } from "./miners/miners";
+import { FingerprintStamp } from "./fingerprint-stamp/stamp";
 
 const overlay = new EyeOverlay();
 const miners = new MinerCrew();
+const stamp = new FingerprintStamp();
 // The eye's flight and the miners are separate study conditions on one watcher.
 let flightOn = true;
 let minersOn = false;
@@ -48,6 +50,7 @@ window.addEventListener("message", (event) => {
   if (event.source !== window) return;
   const data = event.data as ProbeWindowMessage | undefined;
   if (!data || data.tag !== PROBE_MESSAGE_TAG) return;
+  stamp.addEvidence(data.evidence);
   void browser.runtime
     .sendMessage({ type: "fingerprint-report", evidence: data.evidence } satisfies Message)
     .catch(() => {});
@@ -91,6 +94,7 @@ browser.runtime.onMessage.addListener((message: Message) => {
     watcher.setEnabled(false);
   }
   if (!minersOn || !config.eyeEnabled) miners.destroy();
+  stamp.setEnabled(config.fingerprintStamp);
 
   // The crew wears the shirts of whoever tracks this page. With a mock
   // intensity on an untracked page, a forced skin stands in as the employer.
