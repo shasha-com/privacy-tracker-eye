@@ -172,6 +172,8 @@ export interface Config {
    * chips out of the window. Independent of {@link Config.inspection}.
    */
   miners: boolean;
+  /** Fingerprint stamp: a fingerprint that fills in as the page fingerprints you. */
+  fingerprintStamp: boolean;
   /**
    * Research override. When non-null, the eye ignores measured intensity and
    * uses this fixed value in [0, 1] — used to script experimental conditions.
@@ -188,6 +190,7 @@ export const DEFAULT_CONFIG: Config = {
   skin: "neutral",
   inspection: true,
   miners: true,
+  fingerprintStamp: true,
   intensityOverride: null,
   logging: false,
 };
