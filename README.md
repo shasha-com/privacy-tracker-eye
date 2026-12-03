@@ -579,7 +579,7 @@ privacy paradox.*
 We added two features. Each lives in its own folder and has its own switch in
 the panel, so the eye and the miners keep working next to them.
 
-### Idea 1 · Fingerprint trail ☝
+### Idea 1 · Fingerprint trail 
 
 **What it does.** Browser fingerprinting recognises you without cookies, and
 session-replay tools record every mouse movement — and you never see either.
@@ -612,15 +612,3 @@ resources. Nothing typed is read, and the mouse position never leaves the page.
   - `src/shared/types.ts` – new setting `fingerprintStamp` (default: on)
   - `src/popup/popup.html` – new switch "Fingerprint smudges"
   - `src/popup/popup.ts` – connects the switch to the setting
-
-### Idea 2 · TODO: name
-
-**What it does.** TODO
-
-**Honest.** TODO: what is real detection, what (if anything) is made up or scripted
-
-**How to turn it on.** Panel → switch on **TODO: switch name**.
-
-**Files**
-- Added: `src/content/TODO-folder/…`
-- Changed: TODO
