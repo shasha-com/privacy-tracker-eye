@@ -58,6 +58,7 @@ read, stored or transmitted** — only measured.
 9. [The study fixture site](#8--the-study-fixture-site)
 10. [Using it in a user study](#using-it-in-a-user-study)
 11. [Limitations & honest caveats](#limitations--honest-caveats)
+12. [Our ideas (Assignment 3)](#our-ideas-assignment-3)
 
 ---
 
@@ -570,3 +571,56 @@ for every participant (unlike a learning-based detector).
 
 *Built as a research prototype for studying anthropomorphic privacy cues and the
 privacy paradox.*
+
+---
+
+## Our ideas (Assignment 3)
+
+We added two features. Each lives in its own folder and has its own switch in
+the panel, so the eye and the miners keep working next to them.
+
+### Idea 1 · Fingerprint trail ☝
+
+**What it does.** Browser fingerprinting recognises you without cookies, and
+session-replay tools record every mouse movement — and you never see either.
+On a page that does this, your mouse leaves greasy fingertip prints wherever it
+goes, as if the page were dusting for prints. Every few prints, a small tag next
+to the cursor says what was taken (e.g. "🖥️ Read your graphics card model") and
+which trackers are on the page. A panel in the bottom-left corner sums it up:
+what the page read about you, which companies are present, and a tip on what to
+do (turn on strict tracking protection in your browser).
+
+**Honest.** Prints only appear if the extension's fingerprint probe really caught
+fingerprinting on the page (canvas, WebGL, audio, fonts, or reading screen and
+settings), or if a known session-replay company (Hotjar, Microsoft Clarity,
+FullStory, Mouseflow) really loaded. The probe cannot tell *which* company ran a
+fingerprinting call, so the tag says "Trackers on this page", never "Google read
+your graphics card". The look of the prints is random decoration; the facts in
+the tag and panel are real detections.
+
+**Private.** It uses only technique counts, company names and the URLs of loaded
+resources. Nothing typed is read, and the mouse position never leaves the page.
+
+**How to turn it on.** Click the Tracker Eye icon in the toolbar → switch on
+**Fingerprint smudges** (on by default). Then move your mouse on Nimbus Market.
+
+**Files**
+- Added: `src/content/fingerprint-stamp/stamp.ts`
+- Changed:
+  - `src/content/index.ts` – creates the feature, passes it the probe's findings
+    and the detected companies, and switches it on/off
+  - `src/shared/types.ts` – new setting `fingerprintStamp` (default: on)
+  - `src/popup/popup.html` – new switch "Fingerprint smudges"
+  - `src/popup/popup.ts` – connects the switch to the setting
+
+### Idea 2 · TODO: name
+
+**What it does.** TODO
+
+**Honest.** TODO: what is real detection, what (if anything) is made up or scripted
+
+**How to turn it on.** Panel → switch on **TODO: switch name**.
+
+**Files**
+- Added: `src/content/TODO-folder/…`
+- Changed: TODO
