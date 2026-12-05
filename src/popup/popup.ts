@@ -93,6 +93,7 @@ function renderConfig(config: Config): void {
   ($("skin") as HTMLSelectElement).value = config.skin;
   ($("inspection") as HTMLInputElement).checked = config.inspection;
   ($("miners") as HTMLInputElement).checked = config.miners;
+  ($("doorbell") as HTMLInputElement).checked = config.doorbell;
   ($("fingerprintStamp") as HTMLInputElement).checked = config.fingerprintStamp;
   ($("logging") as HTMLInputElement).checked = config.logging;
 
@@ -141,6 +142,9 @@ function wire(): void {
   );
   $("miners").addEventListener("change", (e) =>
     void patchConfig({ miners: (e.target as HTMLInputElement).checked }),
+  );
+  $("doorbell").addEventListener("change", (e) =>
+    void patchConfig({ doorbell: (e.target as HTMLInputElement).checked }),
   );
   $("fingerprintStamp").addEventListener("change", (e) =>
     void patchConfig({ fingerprintStamp: (e.target as HTMLInputElement).checked }),

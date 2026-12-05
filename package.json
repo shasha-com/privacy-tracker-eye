@@ -10,6 +10,7 @@
     "watch": "node scripts/build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run build",
+    "test": "node --test",
     "package": "node scripts/build.mjs && node scripts/package.mjs",
     "import:trackers": "node scripts/import-trackers.mjs",
     "study": "node scripts/serve.mjs"

@@ -20,10 +20,12 @@ import { EyeOverlay } from "./eye/overlay";
 import { FieldWatcher } from "./field-watcher";
 import { MinerCrew } from "./miners/miners";
 import { FingerprintStamp } from "./fingerprint-stamp/stamp";
+import { CompanyDoorbell } from "./doorbell/doorbell";
 
 const overlay = new EyeOverlay();
 const miners = new MinerCrew();
 const stamp = new FingerprintStamp();
+const doorbell = new CompanyDoorbell();
 // The eye's flight and the miners are separate study conditions on one watcher.
 let flightOn = true;
 let minersOn = false;
@@ -94,6 +96,11 @@ browser.runtime.onMessage.addListener((message: Message) => {
     watcher.setEnabled(false);
   }
   if (!minersOn || !config.eyeEnabled) miners.destroy();
+  doorbell.update(
+    message.result.detectedOrganizations,
+    message.result.possibleDataTypes,
+    config.doorbell,
+  );
   stamp.setEnabled(config.fingerprintStamp);
   stamp.setOrganizations(message.result.topOrganizations);
 

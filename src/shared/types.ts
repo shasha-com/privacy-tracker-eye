@@ -123,6 +123,10 @@ export interface IntensityResult {
   band: "idle" | "low" | "medium" | "high";
   /** Organisation with the heaviest presence on this page, if any. */
   dominantOrganization: string | null;
+  /** Every tracker organisation detected on this page, with its known list category. */
+  detectedOrganizations: Array<{ name: string; category: TrackerCategory }>;
+  /** Coarse field kinds observed on this page; not attributed to any organization. */
+  possibleDataTypes: DisclosureKind[];
   /** The heaviest few organisations, heaviest first — who the data miners work for. */
   topOrganizations: string[];
   /** Per-signal sub-scores in [0, 1], for transparency / the popup / logs. */
@@ -172,6 +176,8 @@ export interface Config {
    * chips out of the window. Independent of {@link Config.inspection}.
    */
   miners: boolean;
+  /** Doorbell: announce each newly detected tracker organisation. */
+  doorbell: boolean;
   /** Fingerprint stamp: a fingerprint that fills in as the page fingerprints you. */
   fingerprintStamp: boolean;
   /**
@@ -190,6 +196,7 @@ export const DEFAULT_CONFIG: Config = {
   skin: "neutral",
   inspection: true,
   miners: true,
+  doorbell: true,
   fingerprintStamp: true,
   intensityOverride: null,
   logging: false,

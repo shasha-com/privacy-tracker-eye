@@ -100,6 +100,13 @@ export function computeIntensity(signals: TabSignals): IntensityResult {
     intensity,
     band: bandFor(intensity),
     dominantOrganization: dominantOrganization(signals),
+    detectedOrganizations: Object.entries(signals.organizations).map(([name, category]) => ({
+      name,
+      category,
+    })),
+    possibleDataTypes: [
+      ...new Set(Object.values(signals.disclosures).map((field) => field.kind)),
+    ],
     topOrganizations: topOrganizations(signals, 5),
     components,
     counts: {

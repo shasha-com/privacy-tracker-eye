@@ -1,0 +1,84 @@
+{
+  "planHash": "cfa13b3e41dbd397aca5f360cd2a3753d329af79abbe7dcc5a627173299f28a9",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-05T11:16:55.3246746Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 7959,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "extension-check",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E tracker-eye@0.2.0 check\r\n\u003E npm run typecheck \u0026\u0026 npm run build\r\n\r\n\r\n\u003E tracker-eye@0.2.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n\r\n\u003E tracker-eye@0.2.0 build\r\n\u003E node scripts/build.mjs\r\n\r\n\r\n  dist\\background\\index.js           184.2kb\r\n  dist\\content\\index.js               77.4kb\r\n  dist\\popup\\popup.js                  6.2kb\r\n  dist\\content\\fingerprint-probe.js    4.7kb\r\n  dist\\background\\index.js.map       351.5kb\r\n  ...and 3 more output files...\r\n\r\nDone in 199ms\r\n\r\n  dist-chrome\\background\\index.js           184.2kb\r\n  dist-chrome\\content\\index.js               77.4kb\r\n  dist-chrome\\popup\\popup.js                  6.2kb\r\n  dist-chrome\\content\\fingerprint-probe.js    4.7kb\r\n  dist-chrome\\background\\index.js.map       351.5kb\r\n  ...and 3 more output files...\r\n\r\nDone in 38ms\r\n[tracker-eye] build complete -\u003E dist/ (Firefox), dist-chrome/ (Chrome)\r\n",
+        "durationMs": 3128
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E tracker-eye@0.2.0 test\r\n\u003E node --test\r\n\r\nTAP version 13\r\n# Subtest: reports every detected organization separately from the top-five ranking\r\nok 1 - reports every detected organization separately from the top-five ranking\r\n  ---\r\n  duration_ms: 1.9883\r\n  ...\r\n1..1\r\n# tests 1\r\n# suites 0\r\n# pass 1\r\n# fail 0\r\n# cancelled 0\r\n# skipped 0\r\n# todo 0\r\n# duration_ms 158.1518\r\n",
+        "durationMs": 1057,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\sshan\\Projects\\privacy-tracker-eye",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "extension-check",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "check"
+        ],
+        "cwd": "C:\\Users\\sshan\\Projects\\privacy-tracker-eye",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\sshan\\Projects\\privacy-tracker-eye",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
