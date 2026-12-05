@@ -32,9 +32,9 @@ tracking concrete should beat signalling its intensity.**
 * **Company doorbell.** Persistent bottom-right cards appear when the detector
   first observes a known tracker organisation; they remain until dismissed or
   navigation. “View all” shows every detected organisation and its known
-  tracker category. Possible field types come from the page's forms and are not
-  confirmation that a company collected them. The doorbell does not block or
-  send requests.
+  tracker category. Possible field types are inferred from the page's form
+  structure and are not confirmation that a company collected them. The
+  doorbell does not block or send requests.
 * **A study fixture site.** `docs/study-site/` is a fictional shop ("Nimbus
   Market") with a four-step sign-up flow that asks for progressively more
   personal data, with mocked tracking on every page. `npm run study` serves it.
@@ -619,14 +619,14 @@ resources. Nothing typed is read, and the mouse position never leaves the page.
   - `src/popup/popup.html` – new switch "Fingerprint smudges"
   - `src/popup/popup.ts` – connects the switch to the setting
 
-### Idea 2 · Company doorbell
+### Idea 2 · The Guest List
 
 **What it does.** A compact stack appears at the bottom-right when known
 tracker organisations are detected. Cards stay until dismissed or page
 navigation. **View all** lists every detected organisation and its known
-tracker category. Possible field types are derived from fields filled on the
-page and shown as unverified—not as proof that any particular company received
-that data.
+tracker category. Possible field types are inferred from the page's form
+structure and shown as unverified—not as proof that any particular company
+received that data. Field values are never read for this display.
 
 **How to turn it on.** Click the Tracker Eye toolbar icon and enable
 **Company doorbell** (on by default). Reload the page to see arrivals from a
@@ -641,4 +641,3 @@ can play; the cards appear independently of sound.
   - `src/shared/types.ts` – adds detected company categories and possible page field types
   - `src/shared/intensity.ts` – derives the complete company list and field types
   - `src/popup/popup.html` / `src/popup/popup.ts` – switch and setting wiring
-  - `package.json` – adds the `npm test` command

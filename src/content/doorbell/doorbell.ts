@@ -1,9 +1,11 @@
 // Persistent, local-only notices for tracker organisations detected on a page.
 
 import type { DisclosureKind, TrackerCategory } from "../../shared/types";
+import { describeField, isDisclosureField } from "../fields";
 
 const ROOT_ID = "tracker-eye-doorbell";
 const MAX_VISIBLE = 2;
+const FIELD_SELECTOR = "input, textarea, select, [contenteditable='true']";
 
 interface DetectedOrganization {
   name: string;
@@ -48,6 +50,7 @@ export class CompanyDoorbell {
   private readonly queue: string[] = [];
   private readonly cards = new Map<string, CardElements>();
   private fieldTypes: DisclosureKind[] = [];
+  private reportedFieldTypes: DisclosureKind[] = [];
   private host: HTMLElement | null = null;
   private cardList: HTMLElement | null = null;
   private companyList: HTMLElement | null = null;
@@ -55,6 +58,8 @@ export class CompanyDoorbell {
   private viewButton: HTMLButtonElement | null = null;
   private audio: AudioContext | null = null;
   private audioReady = false;
+  private fieldObserver: MutationObserver | null = null;
+  private fieldScanTimer = 0;
   private enabled = false;
   private expanded = false;
 
@@ -80,12 +85,9 @@ export class CompanyDoorbell {
       if (enabled) this.queue.push(detected.name);
     }
 
-    const fieldTypes = [...new Set(possibleDataTypes)];
-    if (
-      fieldTypes.length !== this.fieldTypes.length ||
-      fieldTypes.some((kind, index) => kind !== this.fieldTypes[index])
-    ) {
-      this.fieldTypes = fieldTypes;
+    const reportedFieldTypes = [...new Set(possibleDataTypes)];
+    if (!sameTypes(reportedFieldTypes, this.reportedFieldTypes)) {
+      this.reportedFieldTypes = reportedFieldTypes;
       dataChanged = true;
     }
 
@@ -95,6 +97,7 @@ export class CompanyDoorbell {
     }
 
     this.ensureHost();
+    if (dataChanged) this.scanPageFieldTypes();
     this.fillSlots();
     if (dataChanged) {
       this.refreshCards();
@@ -243,6 +246,39 @@ export class CompanyDoorbell {
     this.companyList = companyList;
     this.waiting = waiting;
     this.viewButton = viewButton;
+    this.observePageFields();
+  }
+
+  private observePageFields(): void {
+    this.scanPageFieldTypes();
+    if (this.fieldObserver || !document.documentElement) return;
+    this.fieldObserver = new MutationObserver(this.onFieldStructureChange);
+    this.fieldObserver.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["type", "name", "id", "placeholder", "autocomplete", "aria-label", "contenteditable"],
+    });
+  }
+
+  private onFieldStructureChange = (): void => {
+    window.clearTimeout(this.fieldScanTimer);
+    this.fieldScanTimer = window.setTimeout(() => this.scanPageFieldTypes(), 120);
+  };
+
+  private scanPageFieldTypes(): void {
+    const fieldTypes = new Set(this.reportedFieldTypes);
+    for (const element of document.querySelectorAll(FIELD_SELECTOR)) {
+      if (element instanceof HTMLElement && isDisclosureField(element)) {
+        fieldTypes.add(describeField(element).kind);
+      }
+    }
+
+    const next = [...fieldTypes];
+    if (sameTypes(next, this.fieldTypes)) return;
+    this.fieldTypes = next;
+    this.refreshCards();
+    if (this.expanded) this.refreshCompanyList();
   }
 
   private showNext(): void {
@@ -357,8 +393,8 @@ export class CompanyDoorbell {
       a.localeCompare(b),
     );
     return types.length
-      ? `Possible page fields (not verified collected): ${types.join(", ")}`
-      : "No field types observed on this page";
+      ? `Form may ask for: ${types.join(", ")} · collection not verified`
+      : "No recognizable form fields found on this page";
   }
 
   private unlockAudio = (): void => {
@@ -405,6 +441,10 @@ export class CompanyDoorbell {
 
   private destroy(): void {
     for (const { root } of this.cards.values()) root.remove();
+    this.fieldObserver?.disconnect();
+    this.fieldObserver = null;
+    window.clearTimeout(this.fieldScanTimer);
+    this.fieldScanTimer = 0;
     this.cards.clear();
     this.queue.length = 0;
     this.host?.remove();
@@ -423,4 +463,8 @@ function colorFor(name: string): string {
     hash = (hash * 31 + name.charCodeAt(index)) >>> 0;
   }
   return `hsl(${hash % 360} 68% 48%)`;
+}
+
+function sameTypes(a: readonly DisclosureKind[], b: readonly DisclosureKind[]): boolean {
+  return a.length === b.length && a.every((kind, index) => kind === b[index]);
 }

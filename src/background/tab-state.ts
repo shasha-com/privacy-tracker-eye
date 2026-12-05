@@ -10,6 +10,7 @@ import type {
   TabSignals,
   TrackerHit,
 } from "../shared/types";
+import { SCORING } from "../shared/scoring-config";
 
 function emptyFingerprint(): FingerprintEvidence {
   return { canvas: 0, webgl: 0, audio: 0, fonts: 0, enumeration: 0 };
@@ -58,7 +59,13 @@ export class TabStateStore {
       signals.trackerRequestCount += 1;
       signals.trackerDomains[tracker.domain] = tracker;
       // Keep the strongest-known category if an org appears under several.
-      signals.organizations[tracker.organization] = tracker.category;
+      const knownCategory = signals.organizations[tracker.organization];
+      if (
+        !knownCategory ||
+        SCORING.categoryWeight[tracker.category] > SCORING.categoryWeight[knownCategory]
+      ) {
+        signals.organizations[tracker.organization] = tracker.category;
+      }
       signals.organizationRequests[tracker.organization] =
         (signals.organizationRequests[tracker.organization] ?? 0) + 1;
     }

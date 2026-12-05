@@ -75,7 +75,10 @@ export class FieldWatcher {
       return;
     }
     const focused = document.activeElement;
-    if (focused instanceof HTMLElement && isDisclosureField(focused)) this.begin(focused);
+    if (focused instanceof HTMLElement && isDisclosureField(focused)) {
+      this.begin(focused);
+      this.reportTimer = window.setTimeout(() => this.flush(), REPORT_IDLE_MS);
+    }
   }
 
   // --- events ----------------------------------------------------------------
